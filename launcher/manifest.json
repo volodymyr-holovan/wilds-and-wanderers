@@ -1,5 +1,5 @@
 {
- "version": "2026.11.21.4",
+ "version": "2026.12.22.1",
  "minecraft": "1.21.1",
  "neoforge": {
   "version": "21.1.264",
@@ -986,19 +986,19 @@
   },
   {
    "file": "wilds_core-0.1.0.jar",
-   "url": "https://github.com/volodymyr-holovan/wilds-and-wanderers/releases/download/pack-2026.11.21.4/wilds_core-0.1.0.jar",
-   "sha1": "7cb308dfd0c65cd3ec6f76aa4304a301f5489900",
-   "size": 456819
+   "url": "https://github.com/volodymyr-holovan/wilds-and-wanderers/releases/download/pack-2026.12.22.1/wilds_core-0.1.0.jar",
+   "sha1": "abbcc02ab7c06341629e0af0e4ffb453ee4d5e97",
+   "size": 457889
   },
   {
    "file": "wilds_twilightforest-1.21.1-4.8.3345-w2.jar",
-   "url": "https://github.com/volodymyr-holovan/wilds-and-wanderers/releases/download/pack-2026.11.21.4/wilds_twilightforest-1.21.1-4.8.3345-w2.jar",
+   "url": "https://github.com/volodymyr-holovan/wilds-and-wanderers/releases/download/pack-2026.12.22.1/wilds_twilightforest-1.21.1-4.8.3345-w2.jar",
    "sha1": "edca8c289575fb518c180fec18881dd27891c5db",
    "size": 27292528
   },
   {
    "file": "wilds_wiki-0.2.0.jar",
-   "url": "https://github.com/volodymyr-holovan/wilds-and-wanderers/releases/download/pack-2026.11.21.4/wilds_wiki-0.2.0.jar",
+   "url": "https://github.com/volodymyr-holovan/wilds-and-wanderers/releases/download/pack-2026.12.22.1/wilds_wiki-0.2.0.jar",
    "sha1": "d84790698dea9f859d8bb0a8c9158e5042b04559",
    "size": 1247892
   },
@@ -1048,8 +1048,8 @@
  "files": {
   "zip": {
    "file": "overrides.zip",
-   "url": "https://github.com/volodymyr-holovan/wilds-and-wanderers/releases/download/pack-2026.11.21.4/overrides.zip",
-   "sha1": "b1f8d28ba554e310f644f8bd0d6629073fa14596",
+   "url": "https://github.com/volodymyr-holovan/wilds-and-wanderers/releases/download/pack-2026.12.22.1/overrides.zip",
+   "sha1": "3428399f8539c692e80276a1a0ef1bde7872e14d",
    "size": 28699669
   },
   "overrides": [
@@ -3747,7 +3747,7 @@
    },
    {
     "path": "servers.dat",
-    "sha1": "de343cb0a9c9fb447b8e55c1132a0729f1992799",
+    "sha1": "3019872a4da87c4ef7a8ccf8daeac9a2817a2bea",
     "size": 100
    }
   ]
