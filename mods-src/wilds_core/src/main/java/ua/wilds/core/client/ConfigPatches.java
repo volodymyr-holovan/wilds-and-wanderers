@@ -15,14 +15,20 @@ import java.util.regex.Pattern;
  *  1 (22.11): pinned quests in the middle of the right edge (under the minimap they covered its coordinates at GUI
  *             scales 1-2), Distant Horizons' start-up notes in chat off (garbage collector, memory, mod lists)
  *  2 (22.11): Jade's look-at tooltip in the journal theme (dark and gold), the mod's name in gold
+ * Besides, on every start: the pack's server in the game's server list follows its current address (the provider
+ * changes the home IP now and then; the launcher adds the new one but leaves the old, dead entry).
  */
 public final class ConfigPatches {
     private static final int VERSION = 2;
     private static final String FLAG = "wilds_core-patches.txt";
+    /** the pack server's address now, and the ones it had before (22.12: the provider gave the home a new IP) */
+    private static final String SERVER = "178.27.192.88:25565";
+    private static final java.util.Set<String> OLD_SERVERS = java.util.Set.of("178.24.162.35");
 
     private ConfigPatches() {}
 
     public static void run() {
+        fixServerList();
         Path dir = FMLPaths.CONFIGDIR.get();
         int done = 0;
         try {
@@ -51,6 +57,37 @@ public final class ConfigPatches {
             Files.writeString(dir.resolve(FLAG), VERSION + "\nWilds & Wanderers: client setting patches applied up to this version.\n");
         } catch (Exception ex) {
             WildsCore.LOG.warn("Wilds Core: could not patch client settings", ex);
+        }
+    }
+
+    private static String host(String address) {
+        String a = address == null ? "" : address.trim().toLowerCase(java.util.Locale.ROOT);
+        return a.endsWith(":25565") ? a.substring(0, a.length() - 6) : a;
+    }
+
+    /** servers.dat: an entry with an old address of the pack's server gets the current one, or goes if that is listed already */
+    private static void fixServerList() {
+        Path file = FMLPaths.GAMEDIR.get().resolve("servers.dat");
+        if (!Files.exists(file)) return;
+        try {
+            net.minecraft.nbt.CompoundTag root = net.minecraft.nbt.NbtIo.read(file);
+            if (root == null) return;
+            net.minecraft.nbt.ListTag list = root.getList("servers", net.minecraft.nbt.Tag.TAG_COMPOUND);
+            boolean hasCurrent = false, changed = false;
+            for (int i = 0; i < list.size(); i++) if (host(list.getCompound(i).getString("ip")).equals(host(SERVER))) hasCurrent = true;
+            for (int i = list.size() - 1; i >= 0; i--) {
+                net.minecraft.nbt.CompoundTag e = list.getCompound(i);
+                if (!OLD_SERVERS.contains(host(e.getString("ip")))) continue;
+                if (hasCurrent) list.remove(i);
+                else { e.putString("ip", SERVER); hasCurrent = true; }
+                changed = true;
+            }
+            if (!changed) return;
+            root.put("servers", list);
+            net.minecraft.nbt.NbtIo.write(root, file);
+            WildsCore.LOG.info("Wilds Core: the pack's server in the server list now has its current address {}", SERVER);
+        } catch (Exception ex) {
+            WildsCore.LOG.warn("Wilds Core: could not update the server list", ex);
         }
     }
 

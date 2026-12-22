@@ -3,7 +3,7 @@
   "servers": [
     {
       "name": "Wilds & Wanderers",
-      "address": "178.24.162.35:25565"
+      "address": "178.27.192.88:25565"
     }
   ],
   "minimum_memory_gb": 4,
